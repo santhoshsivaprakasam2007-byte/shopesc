@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "560297753239",
+    "project_id": "shopesc-c3a59",
+    "storage_bucket": "shopesc-c3a59.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:560297753239:android:2ab4156c394909f88907d2",
+        "android_client_info": {
+          "package_name": "com.example.shopesc"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmczrSx4OGmWul9YcBynYXR9uEp5dhMZU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
