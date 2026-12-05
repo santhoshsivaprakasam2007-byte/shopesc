@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'chatbot_screen.dart';
 import '../providers/cart_provider.dart';
+import '../widgets/responsive.dart';
 import 'home_tab.dart';
 import 'categories_tab.dart';
 import 'wishlist_tab.dart';
 import 'cart_screen.dart';
 import 'account_tab.dart';
 
-// The main screen with the bottom navigation bar
+// The main screen: bottom bar on phones, side menu on tablets and laptops.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
   @override
@@ -22,15 +23,20 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     final cartCount = context.select<CartProvider, int>((c) => c.count);
 
+    // No "const" in front of the tabs on purpose. It avoids the
+    // "Not a constant expression" error.
     final pages = <Widget>[
-      const HomeTab(),
-      const CategoriesTab(),
-      const WishlistTab(),
+      HomeTab(),
+      CategoriesTab(),
+      WishlistTab(),
       CartTab(onShopNow: () => setState(() => _index = 0)),
-      const AccountTab(),
+      AccountTab(),
     ];
 
-    return Scaffold(
+    return ResponsiveShell(
+      index: _index,
+      onSelected: (i) => setState(() => _index = i),
+      pages: pages,
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.chat_bubble_outline),
         onPressed: () => Navigator.push(
@@ -38,37 +44,37 @@ class _MainShellState extends State<MainShell> {
           MaterialPageRoute(builder: (_) => const ChatbotScreen()),
         ),
       ),
-      body: IndexedStack(index: _index, children: pages),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: [
-          const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home'),
-          const NavigationDestination(
-              icon: Icon(Icons.grid_view),
-              selectedIcon: Icon(Icons.grid_view),
-              label: 'Categories'),
-          const NavigationDestination(
-              icon: Icon(Icons.favorite_border),
-              selectedIcon: Icon(Icons.favorite),
-              label: 'Wishlist'),
-          NavigationDestination(
-              icon: Badge(
-                isLabelVisible: cartCount > 0,
-                label: Text('$cartCount'),
-                child: const Icon(Icons.shopping_bag_outlined),
-              ),
-              selectedIcon: const Icon(Icons.shopping_bag),
-              label: 'Bag'),
-          const NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person),
-              label: 'Account'),
-        ],
-      ),
+      items: [
+        const NavItem(
+            label: 'Home',
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home)),
+        const NavItem(
+            label: 'Categories',
+            icon: Icon(Icons.grid_view),
+            selectedIcon: Icon(Icons.grid_view)),
+        const NavItem(
+            label: 'Wishlist',
+            icon: Icon(Icons.favorite_border),
+            selectedIcon: Icon(Icons.favorite)),
+        NavItem(
+          label: 'Bag',
+          icon: Badge(
+            isLabelVisible: cartCount > 0,
+            label: Text('$cartCount'),
+            child: const Icon(Icons.shopping_bag_outlined),
+          ),
+          selectedIcon: Badge(
+            isLabelVisible: cartCount > 0,
+            label: Text('$cartCount'),
+            child: const Icon(Icons.shopping_bag),
+          ),
+        ),
+        const NavItem(
+            label: 'Account',
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person)),
+      ],
     );
   }
 }
